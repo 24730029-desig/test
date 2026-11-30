@@ -329,7 +329,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.n
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.settings){S.settings=false;renderSettings();return}if(e.key==='Escape'&&S.modal){S.modal=null;renderModal()}});
 
 // pages/ 폴더의 화면 HTML을 불러온 뒤 앱을 시작합니다. (home → v-home, search → v-list, my → v-my)
-const THEMES={mint:{n:'민트',d:'지금 쓰는 차분한 민트'},green:{n:'그린',d:'처음 만든 진한 초록'},blue:{n:'블루',d:'코발트 블루 + 차콜'}};
+const THEMES={mint:{n:'민트',d:'부드러운 청록 + 코랄 포인트'},green:{n:'그린',d:'진하고 안정적인 딥 그린'},blue:{n:'블루',d:'코발트 블루 + 차콜'}};
 const getTheme=()=>{try{return localStorage.getItem('theme')}catch(e){return null}};
 function applyTheme(t){if(!THEMES[t])t='mint';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='green'?'#F7FAFC':t==='blue'?'#F5F7FA':'#F7FAFA'}
 applyTheme(getTheme());
